@@ -103,3 +103,25 @@ info = {"password": "12345"}
 
 # ... but not:
 info = {"password": password}
+
+
+# Possible hardcoded password: 'kwonly_secret'
+# Severity: Low   Confidence: Medium
+def kwonly(user, *, password="kwonly_secret"):
+    pass
+
+
+# Possible hardcoded password: 'posonly_secret'
+# Severity: Low   Confidence: Medium
+def posonly(password="posonly_secret", /):
+    pass
+
+
+# Possible hardcoded password: 'mixed_secret'
+# Severity: Low   Confidence: Medium
+def mixed(user="admin", /, password="mixed_secret"):
+    pass
+
+
+def mixed_none(user="admin", /, password=None):
+    pass
